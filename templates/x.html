@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelompok 6 - Proyek Sains Data</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background: #f4f4f9;
+        color: #333;
+        margin: 0;
+        padding: 0;
+      }
+      header {
+        background: #429d77;
+        color: white;
+        padding: 20px 0;
+        text-align: center;
+      }
+      a {
+        text-decoration: none;
+      }
+      h1,
+      h3 {
+        margin: 0;
+        padding: 0;
+        color: #ffffff;
+      }
+      h4 {
+        margin: 0;
+        padding: 0;
+        color: #333;
+      }
+      h2 {
+        margin-top: 20px;
+        border-bottom: 2px solid;
+        padding-bottom: 10px;
+        color: #429d77;
+      }
+      .container {
+        width: 80%;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .data {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      .data th,
+      .data td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: center;
+        transition: background-color 0.3s ease;
+      }
+      .data th {
+        background-color: #429d77;
+        color: white;
+      }
+      .data tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+      .data tr:hover {
+        background-color: #f1f1f1;
+      }
+      .gains,
+      .entropies {
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        background-color: #ffffff;
+      }
+      p.akurasi {
+        font-size: 20px;
+        font-weight: bold;
+        color: #164863;
+      }
+
+      ul.fontgain {
+        font-size: 18px;
+        font-weight: 500;
+        color: #333;
+      }
+      ul.fontgain li {
+        margin-bottom: 6px;
+      }
+      .predik {
+        background-color: #429d77;
+        color: white;
+        padding: 12px 24px; /* bisa diubah sesuai kebutuhan */
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 18px; /* ukuran font tombol */
+        font-weight: bold; /* opsional */
+        transition: background-color 0.3s ease;
+      }
+
+      .predik:hover {
+        background-color: #164863;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Kelompok 6 - Proyek Sains Data</h1>
+      <h3>
+        Algoritma Decision Tree (Keputusan Nelayan untuk berlayar atau tidak)
+      </h3>
+    </header>
+    <div class="container">
+      <h2>Data Latih</h2>
+      {{ tables|safe }}
+
+      <h2>Akurasi Model</h2>
+      <p class="akurasi">Akurasi model: {{ (accuracy * 100)|round(2) }}%</p>
+
+      <h2>Gain</h2>
+      <ul class="fontgain">
+        {% for feature, gain in gains.items() %}
+        <li>{{ feature }}: {{ gain|round(4) }}</li>
+        {% endfor %}
+      </ul>
+
+      <h2>Input Nilai Uji</h2>
+      <p>
+        <a href="/input" class="predik"> Prediksi Berlayar </a>
+      </p>
+    </div>
+  </body>
+</html>

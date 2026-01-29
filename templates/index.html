@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keputusan Nelayan Berlayar</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #e8f5ee, #f4f4f9);
+        margin: 0;
+        padding: 0;
+        color: #2c3e50;
+      }
+
+      header {
+        background: #429d77;
+        color: white;
+        padding: 5px 0;
+        text-align: center;
+      }
+
+      header h3 {
+        margin-top: 8px;
+        font-weight: normal;
+        opacity: 0.95;
+      }
+
+      .container {
+        max-width: 80%;
+        margin: 35px auto;
+        padding: 25px;
+      }
+
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      h2 {
+        color: #164863;
+        margin-top: 0;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 25px;
+        font-size: 15px;
+      }
+
+      form label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        color: #34495e;
+      }
+
+      form select {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 18px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      form select:focus {
+        border-color: #429d77;
+        box-shadow: 0 0 0 2px rgba(66, 157, 119, 0.2);
+        outline: none;
+      }
+
+      .submit-btn {
+        width: 100%;
+        background: #429d77;
+        color: white;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        background: #164863;
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Penentuan Keputusan Nelayan Berlayar</h1>
+    </header>
+
+    <div class="container">
+      <div class="card">
+        <h2>Masukkan Kondisi</h2>
+        <p class="subtitle">
+          Silakan pilih kondisi cuaca dan teknis kapal untuk mendapatkan
+          rekomendasi keputusan berlayar.
+        </p>
+
+        <form action="/predict" method="post">
+          <label for="WindSpeed">Kecepatan Angin</label>
+          <select id="WindSpeed" name="Wind Speed">
+            <option value="Low">Rendah</option>
+            <option value="Medium">Sedang</option>
+            <option value="High">Tinggi</option>
+          </select>
+
+          <label for="WaveHeight">Ketinggian Gelombang</label>
+          <select id="WaveHeight" name="Wave Height">
+            <option value="Low">Rendah</option>
+            <option value="Medium">Sedang</option>
+            <option value="High">Tinggi</option>
+          </select>
+
+          <label for="Weather">Kondisi Cuaca</label>
+          <select id="Weather" name="Weather">
+            <option value="Sunny">Cerah</option>
+            <option value="Cloudy">Berawan</option>
+            <option value="Rainy">Hujan</option>
+          </select>
+
+          <label for="DayOfWeek">Hari</label>
+          <select id="DayOfWeek" name="Day of the Week">
+            <option value="Weekday">Hari Kerja</option>
+            <option value="Weekend">Akhir Pekan</option>
+          </select>
+
+          <label for="TechnicalCondition">Kondisi Teknis Kapal</label>
+          <select id="TechnicalCondition" name="Boat Technical Condition">
+            <option value="Poor">Buruk</option>
+            <option value="Average">Sedang</option>
+            <option value="Good">Baik</option>
+          </select>
+
+          <button type="submit" class="submit-btn">
+            Prediksi Keputusan Berlayar
+          </button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

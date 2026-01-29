@@ -1,0 +1,25 @@
+digraph Tree {
+node [shape=box, style="filled, rounded", color="black", fontname="helvetica"] ;
+edge [fontname="helvetica"] ;
+0 [label=<Boat Technical Condition &le; 1.5<br/>gini = 0.297<br/>samples = 160<br/>value = [131, 29]<br/>class = No>, fillcolor="#eb9d65"] ;
+1 [label=<Wind Speed &le; 0.5<br/>gini = 0.402<br/>samples = 104<br/>value = [75, 29]<br/>class = No>, fillcolor="#efb286"] ;
+0 -> 1 [labeldistance=2.5, labelangle=45, headlabel="True"] ;
+2 [label=<gini = 0.0<br/>samples = 38<br/>value = [38, 0]<br/>class = No>, fillcolor="#e58139"] ;
+1 -> 2 ;
+3 [label=<Wave Height &le; 0.5<br/>gini = 0.493<br/>samples = 66<br/>value = [37, 29]<br/>class = No>, fillcolor="#f9e4d4"] ;
+1 -> 3 ;
+4 [label=<gini = 0.0<br/>samples = 25<br/>value = [25, 0]<br/>class = No>, fillcolor="#e58139"] ;
+3 -> 4 ;
+5 [label=<Weather &le; 1.5<br/>gini = 0.414<br/>samples = 41<br/>value = [12, 29]<br/>class = Yes>, fillcolor="#8bc6f0"] ;
+3 -> 5 ;
+6 [label=<Weather &le; 0.5<br/>gini = 0.499<br/>samples = 25<br/>value = [12, 13]<br/>class = Yes>, fillcolor="#f0f7fd"] ;
+5 -> 6 ;
+7 [label=<gini = 0.0<br/>samples = 13<br/>value = [0, 13]<br/>class = Yes>, fillcolor="#399de5"] ;
+6 -> 7 ;
+8 [label=<gini = 0.0<br/>samples = 12<br/>value = [12, 0]<br/>class = No>, fillcolor="#e58139"] ;
+6 -> 8 ;
+9 [label=<gini = 0.0<br/>samples = 16<br/>value = [0, 16]<br/>class = Yes>, fillcolor="#399de5"] ;
+5 -> 9 ;
+10 [label=<gini = 0.0<br/>samples = 56<br/>value = [56, 0]<br/>class = No>, fillcolor="#e58139"] ;
+0 -> 10 [labeldistance=2.5, labelangle=-45, headlabel="False"] ;
+}

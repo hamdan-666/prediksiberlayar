@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasil Prediksi Berlayar</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #e8f5ee, #f4f4f9);
+        margin: 0;
+        padding: 0;
+        color: #2c3e50;
+      }
+
+      header {
+        background: #429d77;
+        color: white;
+        padding: 5px 0;
+        text-align: center;
+      }
+
+      .container {
+        max-width: 80%;
+        margin: 30px auto;
+        padding: 25px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      h2 {
+        color: #164863;
+        margin-top: 30px;
+        border-bottom: 2px solid #ecf0f1;
+        padding-bottom: 8px;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      li {
+        padding: 12px 15px;
+        background: #f9fafb;
+        border: 1px solid #e0e0e0;
+        margin-bottom: 8px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .input-label {
+        font-weight: bold;
+        color: #34495e;
+      }
+
+      .decision-box {
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 8px;
+        background: #ecf9f1;
+        border-left: 6px solid #2ecc71;
+      }
+
+      .decision-text {
+        font-size: 22px;
+        font-weight: bold;
+        color: #27ae60;
+      }
+
+      .message {
+        margin-top: 8px;
+        font-size: 16px;
+      }
+
+      .prob li {
+        background: #f4f6f7;
+      }
+
+      .badge {
+        background: #3498db;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+      }
+
+      .back-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 24px;
+        background: #429d77;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: background 0.3s ease;
+      }
+
+      .back-btn:hover {
+        background: #164863;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Hasil Prediksi Keputusan Berlayar</h1>
+    </header>
+
+    <div class="container">
+      <h2>Data Kondisi</h2>
+      <ul>
+        {% for key, value in input_data.items() %}
+        <li>
+          <span class="input-label">{{ key }}</span>
+          <span>{{ value }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <div class="decision-box">
+        <div class="decision-text">{{ message }}</div>
+        <div class="message">
+          Berdasarkan kondisi cuaca dan kapal yang dimasukkan ke dalam sistem.
+        </div>
+      </div>
+
+      <h2>Probabilitas Keputusan</h2>
+      <ul class="prob">
+        {% for label, prob in probabilities.items() %}
+        <li>
+          <span>{{ label }}</span>
+          <span class="badge">{{ prob }}%</span>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <a href="/" class="back-btn">Kembali</a>
+    </div>
+  </body>
+</html>
